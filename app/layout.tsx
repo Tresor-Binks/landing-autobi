@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     template: "%s | AutoBI",
   },
   description:
-    "AutoBI est une solution SaaS intelligente d'analyse et de visualisation de données conçue pour les PME congolaises. Importez vos fichiers Excel, CSV, JSON, TSV, Parquet ou XML et obtenez KPI, insights et tableaux de bord interactifs.",
+    "Importez vos fichiers Excel, CSV, JSON, TSV, Parquet ou XML et obtenez KPI, insights et tableaux de bord interactifs grâce à l'IA.",
   keywords: [
     "AutoBI",
     "Business Intelligence Congo",
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "AutoBI — Transformez vos données en décisions stratégiques",
     description:
-      "Analysez vos fichiers Excel, CSV, JSON, TSV, Parquet ou XML avec l'IA : détection de tendances et anomalies, KPI, tableaux de bord interactifs et recommandations.",
+      "Importez vos fichiers Excel, CSV, JSON, TSV, Parquet ou XML et obtenez KPI, insights et tableaux de bord interactifs grâce à l'IA.",
     url: siteUrl,
     siteName: "AutoBI",
     locale: "fr_FR",
@@ -37,8 +37,9 @@ export const metadata: Metadata = {
     images: [
       {
         url: ogImageUrl,
-        width: 1350,
-        height: 601,
+        width: 1200,
+        height: 630,
+        type: "image/jpeg",
         alt: "Aperçu du tableau de bord et de l'analyse IA AutoBI",
       },
     ],
