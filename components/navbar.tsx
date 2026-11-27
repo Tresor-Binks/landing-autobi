@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -15,35 +15,53 @@ const Navbar = () => {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [user, setUser] = useState<UserData | null>(null);
   const [showUserMenu, setShowUserMenu] = useState(false);
+  const menuContainerRef = useRef<HTMLDivElement>(null);
 
   // ============================================================
   // RÉCUPÉRATION DES INFORMATIONS UTILISATEUR
   // ============================================================
   useEffect(() => {
+    let isMounted = true;
+
     const loadUser = async () => {
       const userId = localStorage.getItem("autobi_user_id");
 
       if (!userId) {
-        setIsLoggedIn(false);
-        setUser(null);
+        if (isMounted) {
+          setIsLoggedIn(false);
+          setUser(null);
+        }
         return;
       }
 
-      setIsLoggedIn(true);
+      if (isMounted) {
+        setIsLoggedIn(true);
+      }
 
       try {
-        const res = await fetch(`/api/auth?userId=${userId}`, {
+        const res = await fetch(`/api/auth?userId=${encodeURIComponent(userId)}`, {
           method: "GET",
           cache: "no-store",
         });
 
+        // Si la session est invalide ou l'utilisateur introuvable, on nettoie proprement
+        if (res.status === 401 || res.status === 404) {
+          localStorage.removeItem("autobi_user_id");
+          localStorage.removeItem("autobi_user_email");
+          if (isMounted) {
+            setIsLoggedIn(false);
+            setUser(null);
+          }
+          return;
+        }
+
         if (!res.ok) {
-          throw new Error("Impossible de récupérer l'utilisateur");
+          throw new Error(`Erreur HTTP ${res.status}`);
         }
 
         const data = await res.json();
 
-        if (data.user) {
+        if (isMounted && data.user) {
           setUser({
             id: String(data.user.id),
             email: data.user.email || "",
@@ -54,10 +72,8 @@ const Navbar = () => {
       } catch (error) {
         console.error("Erreur récupération utilisateur navbar :", error);
 
-        // Fallback avec les données éventuellement déjà stockées
         const email = localStorage.getItem("autobi_user_email");
-
-        if (email) {
+        if (isMounted && email) {
           setUser({
             id: userId,
             email,
@@ -69,10 +85,33 @@ const Navbar = () => {
     };
 
     loadUser();
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   // ============================================================
-  // INITIALLES DE L'AVATAR
+  // FERMETURE DU MENU AU CLIC EXTÉRIEUR
+  // ============================================================
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        menuContainerRef.current &&
+        !menuContainerRef.current.contains(event.target as Node)
+      ) {
+        setShowUserMenu(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
+
+  // ============================================================
+  // INITIALES DE L'AVATAR
   // ============================================================
   const getInitials = () => {
     if (!user) return "?";
@@ -146,6 +185,7 @@ const Navbar = () => {
               alt="AutoBI Logo"
               width={40}
               height={40}
+              sizes="40px"
               className="object-contain"
               priority
             />
@@ -196,7 +236,6 @@ const Navbar = () => {
 
           {!isLoggedIn ? (
             <>
-              {/* Connexion */}
               <Link
                 href="/auth"
                 className="hidden sm:inline-flex px-5 py-2.5 text-sm font-bold text-gray-600 hover:text-dark-text transition-colors"
@@ -204,7 +243,6 @@ const Navbar = () => {
                 Connexion
               </Link>
 
-              {/* CTA */}
               <Link
                 href="/auth"
                 className="px-5 sm:px-6 py-2.5 sm:py-3 bg-primary hover:bg-primary-hover text-white text-sm font-bold rounded-full transition-all shadow-md shadow-primary/20 active:scale-95"
@@ -217,10 +255,11 @@ const Navbar = () => {
               {/* =================================================
                   BLOC UTILISATEUR
               ================================================= */}
-              <div className="relative">
+              <div className="relative" ref={menuContainerRef}>
 
                 <button
-                  onClick={() => setShowUserMenu(!showUserMenu)}
+                  type="button"
+                  onClick={() => setShowUserMenu((prev) => !prev)}
                   className="
                     flex items-center gap-2.5
                     px-2 sm:px-3 py-1.5
@@ -231,7 +270,6 @@ const Navbar = () => {
                     max-w-[190px] sm:max-w-[240px]
                   "
                 >
-
                   {/* AVATAR */}
                   <div
                     className="
@@ -315,12 +353,9 @@ const Navbar = () => {
                       duration-200
                     "
                   >
-
                     {/* Informations */}
                     <div className="px-4 py-3 border-b border-gray-100 mb-1">
-
                       <div className="flex items-center gap-3">
-
                         <div
                           className="
                             w-11 h-11
@@ -353,9 +388,7 @@ const Navbar = () => {
                             {user?.email}
                           </p>
                         </div>
-
                       </div>
-
                     </div>
 
                     {/* Dashboard */}
@@ -398,6 +431,7 @@ const Navbar = () => {
 
                     {/* Déconnexion */}
                     <button
+                      type="button"
                       onClick={handleLogout}
                       className="
                         w-full
@@ -414,7 +448,6 @@ const Navbar = () => {
                       <span className="text-lg">↪</span>
                       Déconnexion
                     </button>
-
                   </div>
                 )}
               </div>
@@ -449,9 +482,7 @@ const Navbar = () => {
       {isLoggedIn && user && (
         <div className="sm:hidden border-t border-gray-100 bg-white/95">
           <div className="px-4 py-2.5 flex items-center justify-between">
-
             <div className="flex items-center gap-2.5 min-w-0">
-
               <div
                 className="
                   w-8 h-8
@@ -487,10 +518,10 @@ const Navbar = () => {
                   Compte connecté
                 </p>
               </div>
-
             </div>
 
             <button
+              type="button"
               onClick={handleLogout}
               className="
                 text-[10px]
@@ -504,7 +535,6 @@ const Navbar = () => {
             >
               Déconnexion
             </button>
-
           </div>
         </div>
       )}

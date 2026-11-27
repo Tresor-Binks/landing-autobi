@@ -1,0 +1,37 @@
+# AutoBI
+
+> AutoBI est une solution SaaS intelligente d'analyse et de visualisation de données, conçue pour accompagner les entreprises, particulièrement les PME congolaises, dans l'exploitation de leurs données.
+
+## 1. Rôle et fonctionnement
+AutoBI permet aux utilisateurs d'importer leurs fichiers de données, de les analyser automatiquement grâce à l'intelligence artificielle et de transformer les informations brutes en résultats faciles à comprendre et à exploiter.
+
+La plateforme permet notamment de :
+- **Analyser les données** : examiner automatiquement les données importées, détecter les tendances, les anomalies et les informations importantes.
+- **Générer des insights** : produire des interprétations et des recommandations à partir des données.
+- **Créer des tableaux de bord** : transformer les résultats de l'analyse en visualisations interactives, avec des indicateurs clés de performance (KPI).
+- **Faciliter la prise de décision** : aider les dirigeants et responsables à mieux comprendre leur activité et à prendre des décisions basées sur des données concrètes.
+- **Interagir avec l'IA** : permettre aux utilisateurs d'approfondir leur compréhension des données et de poser des questions sur leurs résultats.
+
+## 2. Types de fichiers acceptés
+AutoBI prend en charge les formats suivants :
+- **Excel** (`.xlsx`, `.xls`) : Tableaux et données structurées
+- **CSV** (`.csv`) : Données tabulaires séparées par des délimiteurs
+- **JSON** (`.json`) : Données structurées
+- **TSV** (`.tsv`) : Données tabulaires séparées par des tabulations
+- **Parquet** (`.parquet`) : Données volumineuses et analytiques
+- **XML** (`.xml`) : Données structurées au format XML
+
+## 3. Objectif principal
+L'objectif d'AutoBI est de démocratiser l'analyse de données et la Business Intelligence, en rendant ces technologies accessibles aux entreprises qui ne disposent pas nécessairement de spécialistes en analyse de données.
+En particulier, AutoBI vise à aider les PME à exploiter leurs fichiers Excel et autres sources de données, sans avoir besoin de maîtriser des outils complexes comme Power BI ou de posséder des compétences techniques avancées.
+
+## 4. Public cible
+- PME et TPE (notamment au Congo et en Afrique)
+- Entrepreneurs et dirigeants
+- Responsables administratifs et financiers
+- Responsables commerciaux et marketing
+- Analystes et gestionnaires de données
+- Toute personne souhaitant tirer des informations utiles de ses données
+
+## Résumé
+AutoBI transforme les fichiers de données en informations intelligibles, en indicateurs de performance et en tableaux de bord exploitables grâce à l'intelligence artificielle. Son ambition est simple : permettre à chaque PME de mieux comprendre ses données pour prendre de meilleures décisions.
